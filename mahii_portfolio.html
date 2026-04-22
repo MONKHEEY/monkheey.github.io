@@ -1,0 +1,1004 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahima Mahaprasad Sahoo — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #F7F4EF;
+    --ink: #1C1915;
+    --ink2: #6B6560;
+    --accent: #B87C50;
+    --accent-light: #E8D5C4;
+    --rule: #D9D3CB;
+    --white: #FDFAF6;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-weight: 300;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.5rem 4rem;
+    background: rgba(247,244,239,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 2.5rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    text-decoration: none;
+    transition: color 0.25s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 6rem 4rem 6rem 4rem;
+    border-right: 0.5px solid var(--rule);
+  }
+
+  .hero-eyebrow {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+  }
+
+  .hero-name {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    margin-bottom: 2rem;
+  }
+
+  .hero-name em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero-desc {
+    font-size: 0.92rem;
+    color: var(--ink2);
+    line-height: 1.8;
+    max-width: 36ch;
+    margin-bottom: 3rem;
+  }
+
+  .hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid var(--ink);
+    padding-bottom: 0.3rem;
+    transition: color 0.25s, border-color 0.25s;
+  }
+
+  .hero-cta:hover { color: var(--accent); border-color: var(--accent); }
+
+  .hero-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 6rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-art {
+    width: 100%;
+    max-width: 360px;
+    aspect-ratio: 3/4;
+    border-radius: 2px;
+    background: linear-gradient(160deg, var(--accent-light) 0%, #C4937A 60%, #8B5E3C 100%);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    padding: 2rem;
+  }
+
+  .hero-art::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff18'/%3E%3C/svg%3E");
+  }
+
+  .hero-art-label {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.9);
+    font-style: italic;
+    position: relative;
+  }
+
+  .hero-tag {
+    position: absolute;
+    top: 2rem; right: -2rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .hero-scroll {
+    position: absolute;
+    bottom: 3rem;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink2);
+  }
+
+  .scroll-line {
+    width: 1px;
+    height: 48px;
+    background: var(--rule);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scroll-line::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--accent);
+    animation: scrollAnim 2s ease-in-out infinite;
+  }
+
+  @keyframes scrollAnim {
+    0% { top: -100%; }
+    100% { top: 100%; }
+  }
+
+  /* SECTION COMMON */
+  section { border-top: 0.5px solid var(--rule); }
+
+  .section-header {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .section-num {
+    padding: 1.5rem 4rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink2);
+    border-right: 0.5px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-num::before {
+    content: '';
+    width: 24px;
+    height: 0.5px;
+    background: var(--accent);
+  }
+
+  .section-title-bar {
+    padding: 1.5rem 4rem;
+    font-family: var(--serif);
+    font-size: 0.95rem;
+    font-weight: 400;
+    font-style: italic;
+    color: var(--ink2);
+    display: flex;
+    align-items: center;
+  }
+
+  /* ABOUT */
+  .about-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about-left {
+    padding: 5rem 4rem;
+    border-right: 0.5px solid var(--rule);
+  }
+
+  .big-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.8rem, 4.5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.1;
+    margin-bottom: 2.5rem;
+  }
+
+  .big-heading em { font-style: italic; color: var(--accent); }
+
+  .about-text {
+    font-size: 0.95rem;
+    color: var(--ink2);
+    line-height: 1.9;
+    max-width: 44ch;
+  }
+
+  .about-text + .about-text { margin-top: 1.2rem; }
+
+  .about-right {
+    padding: 5rem 4rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .about-facts {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .fact-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    padding-bottom: 2rem;
+    border-bottom: 0.5px solid var(--rule);
+  }
+
+  .fact-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+  .fact-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .fact-value {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    font-weight: 400;
+  }
+
+  .fact-sub {
+    font-size: 0.82rem;
+    color: var(--ink2);
+  }
+
+  /* SKILLS */
+  .skills-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .skills-left {
+    padding: 5rem 4rem;
+    border-right: 0.5px solid var(--rule);
+  }
+
+  .skills-intro {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--ink2);
+    margin-bottom: 3rem;
+    max-width: 36ch;
+  }
+
+  .tool-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--rule);
+    border: 0.5px solid var(--rule);
+  }
+
+  .tool-item {
+    background: var(--bg);
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .tool-name {
+    font-size: 0.78rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    color: var(--ink);
+  }
+
+  .tool-desc {
+    font-size: 0.8rem;
+    color: var(--ink2);
+    line-height: 1.5;
+  }
+
+  .tool-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--rule);
+    border-radius: 1px;
+    margin-top: 0.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tool-fill {
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    background: var(--accent);
+    border-radius: 1px;
+    animation: fillBar 1.2s ease forwards;
+    width: 0;
+  }
+
+  @keyframes fillBar { to { width: var(--w); } }
+
+  .skills-right {
+    padding: 5rem 4rem;
+  }
+
+  .strengths-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 2rem;
+  }
+
+  .strength-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .strength-item {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.2rem 0;
+    border-bottom: 0.5px solid var(--rule);
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 300;
+    transition: color 0.2s;
+    cursor: default;
+  }
+
+  .strength-item:hover { color: var(--accent); }
+
+  .strength-item::before {
+    content: '';
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+    opacity: 0.5;
+  }
+
+  .strength-item:hover::before { opacity: 1; }
+
+  /* GALLERY */
+  .gallery-body {
+    padding: 4rem;
+  }
+
+  .gallery-note {
+    font-size: 0.82rem;
+    color: var(--ink2);
+    font-style: italic;
+    margin-bottom: 3rem;
+    max-width: 60ch;
+  }
+
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto;
+    gap: 1px;
+    background: var(--rule);
+  }
+
+  .gallery-item {
+    background: var(--bg);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .gallery-item:nth-child(1) { grid-column: span 2; }
+  .gallery-item:nth-child(4) { grid-column: span 2; }
+
+  .gallery-thumb {
+    width: 100%;
+    aspect-ratio: auto;
+    display: block;
+  }
+
+  .g1 { background: linear-gradient(135deg, #D4A574 0%, #8B5E3C 100%); min-height: 320px; }
+  .g2 { background: linear-gradient(160deg, #E8C5A0 0%, #C4937A 100%); min-height: 320px; }
+  .g3 { background: linear-gradient(120deg, #3C2A1E 0%, #6B4226 60%, #B87C50 100%); min-height: 280px; }
+  .g4 { background: linear-gradient(145deg, #C4937A 0%, #E8D5C4 50%, #D4A574 100%); min-height: 280px; }
+  .g5 { background: linear-gradient(150deg, #8B5E3C 0%, #B87C50 100%); min-height: 280px; }
+
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(28,25,21,0.0);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2rem;
+    transition: background 0.3s;
+  }
+
+  .gallery-item:hover .gallery-overlay { background: rgba(28,25,21,0.55); }
+
+  .gallery-info {
+    transform: translateY(12px);
+    opacity: 0;
+    transition: all 0.3s;
+  }
+
+  .gallery-item:hover .gallery-info {
+    transform: translateY(0);
+    opacity: 1;
+  }
+
+  .gallery-cat {
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 0.3rem;
+  }
+
+  .gallery-caption {
+    font-family: var(--serif);
+    font-size: 1.3rem;
+    font-weight: 300;
+    color: #fff;
+    font-style: italic;
+  }
+
+  /* GALLERY decorative element inside each card */
+  .gallery-deco {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    opacity: 0.12;
+    font-family: var(--serif);
+    font-size: 8rem;
+    font-weight: 300;
+    color: #fff;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  /* CONTACT */
+  .contact-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .contact-left {
+    padding: 5rem 4rem;
+    border-right: 0.5px solid var(--rule);
+  }
+
+  .contact-heading {
+    font-family: var(--serif);
+    font-size: clamp(2.5rem, 4vw, 3.5rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+
+  .contact-heading em { font-style: italic; color: var(--accent); }
+
+  .contact-sub {
+    font-size: 0.92rem;
+    color: var(--ink2);
+    line-height: 1.8;
+    max-width: 40ch;
+    margin-bottom: 3rem;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .contact-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 0;
+    border-bottom: 0.5px solid var(--rule);
+    text-decoration: none;
+    color: var(--ink);
+    transition: color 0.2s;
+  }
+
+  .contact-link:hover { color: var(--accent); }
+
+  .contact-link-left {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contact-link-type {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink2);
+  }
+
+  .contact-link:hover .contact-link-type { color: var(--accent); opacity: 0.7; }
+
+  .contact-link-val {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    font-weight: 400;
+  }
+
+  .contact-arrow {
+    font-size: 1.2rem;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover .contact-arrow { transform: translate(4px, -4px); }
+
+  .contact-right {
+    padding: 5rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .contact-art {
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    border: 0.5px solid var(--rule);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .contact-art-inner {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-light), var(--accent));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .contact-art-name {
+    font-family: var(--serif);
+    font-size: 1rem;
+    font-weight: 500;
+    color: #fff;
+    text-align: center;
+    font-style: italic;
+  }
+
+  .contact-art-role {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-align: center;
+  }
+
+  .contact-art-ring {
+    position: absolute;
+    inset: -20px;
+    border-radius: 50%;
+    border: 0.5px dashed var(--rule);
+    animation: spinRing 20s linear infinite;
+  }
+
+  @keyframes spinRing { to { transform: rotate(360deg); } }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--rule);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    color: var(--ink2);
+  }
+
+  /* FADE IN ANIMATION */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 2rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { border-right: none; border-bottom: 0.5px solid var(--rule); padding: 5rem 2rem 3rem; }
+    .hero-right { padding: 3rem 2rem; border-right: none; }
+    .section-header { grid-template-columns: 1fr; }
+    .section-num { border-right: none; border-bottom: 0.5px solid var(--rule); padding: 1rem 2rem; }
+    .section-title-bar { padding: 1rem 2rem; }
+    .about-body, .skills-body, .contact-body { grid-template-columns: 1fr; }
+    .about-left, .skills-left, .contact-left { border-right: none; border-bottom: 0.5px solid var(--rule); padding: 3rem 2rem; }
+    .about-right, .skills-right, .contact-right { padding: 3rem 2rem; }
+    .gallery-body { padding: 2rem; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 2; }
+    footer { padding: 1.5rem 2rem; flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">M. M. Sahoo</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="border-top:none;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Designer &amp; Creative Technologist</p>
+    <h1 class="hero-name">
+      Mahima<br>
+      Mahaprasad<br>
+      <em>Sahoo</em>
+    </h1>
+    <p class="hero-desc">
+      Where engineering precision meets creative vision — crafting identities, interfaces, and images that speak before words do.
+    </p>
+    <a href="#gallery" class="hero-cta">View Work &rarr;</a>
+  </div>
+  <div class="hero-right">
+    <div class="hero-art">
+      <span class="hero-art-label">the_clipkid</span>
+    </div>
+    <span class="hero-tag">Bhubaneswar &nbsp;&middot;&nbsp; India</span>
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-header">
+    <div class="section-num">01 &nbsp; About Me</div>
+    <div class="section-title-bar">Engineer &middot; Designer &middot; Visual Storyteller</div>
+  </div>
+  <div class="about-body">
+    <div class="about-left fade-up">
+      <h2 class="big-heading">Built on <em>two worlds.</em></h2>
+      <p class="about-text">Creative and technically versatile, I hold an M.Tech (2026) and a strong dual foundation spanning civil engineering and design. I translate complex ideas into clear, compelling visual outputs — whether that's brand identities, UI screens, technical drawings, or data-driven insights.</p>
+      <p class="about-text" style="margin-top:1.2rem;">Complementary skills in photography, videography, and fine art bring a refined aesthetic sensibility to every project. I'm equally comfortable working independently or collaboratively, with a strong eye for detail and a passion for purposeful, user-centered design.</p>
+    </div>
+    <div class="about-right fade-up">
+      <div class="about-facts">
+        <div class="fact-item">
+          <span class="fact-label">Currently</span>
+          <span class="fact-value">M.Tech — Water Resources Engineering</span>
+          <span class="fact-sub">OUTR Bhubaneswar &nbsp;·&nbsp; 2024–2026</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-label">Background</span>
+          <span class="fact-value">B.Tech — Civil Engineering</span>
+          <span class="fact-sub">GCEK Bhawanipatna &nbsp;·&nbsp; 2020–2024</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-label">Experience</span>
+          <span class="fact-value">Design &amp; Drafting Intern</span>
+          <span class="fact-sub">Minor Irrigation Division, Jajpur (Govt. of Odisha) &nbsp;·&nbsp; Jan–Apr 2024</span>
+        </div>
+        <div class="fact-item">
+          <span class="fact-label">Based in</span>
+          <span class="fact-value">Bhubaneswar, Odisha, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <div class="section-num">02 &nbsp; Skills &amp; Tools</div>
+    <div class="section-title-bar">Craft, refined through practice</div>
+  </div>
+  <div class="skills-body">
+    <div class="skills-left fade-up">
+      <p class="skills-intro">"Fluent in the language of both machines and aesthetics."</p>
+      <div class="tool-grid">
+        <div class="tool-item">
+          <span class="tool-name">Figma</span>
+          <span class="tool-desc">UI design, prototyping, design systems</span>
+          <div class="tool-bar"><div class="tool-fill" style="--w:88%"></div></div>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Adobe Suite</span>
+          <span class="tool-desc">Photoshop, Illustrator, Premiere Pro</span>
+          <div class="tool-bar"><div class="tool-fill" style="--w:85%"></div></div>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">AutoCAD</span>
+          <span class="tool-desc">Technical drawings, design layouts</span>
+          <div class="tool-bar"><div class="tool-fill" style="--w:80%"></div></div>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">HTML / CSS</span>
+          <span class="tool-desc">Semantic markup, responsive styling</span>
+          <div class="tool-bar"><div class="tool-fill" style="--w:75%"></div></div>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Photography</span>
+          <span class="tool-desc">Composition, lighting, post-processing</span>
+          <div class="tool-bar"><div class="tool-fill" style="--w:90%"></div></div>
+        </div>
+        <div class="tool-item">
+          <span class="tool-name">Machine Learning</span>
+          <span class="tool-desc">Data analysis, environmental modeling</span>
+          <div class="tool-bar"><div class="tool-fill" style="--w:70%"></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="skills-right fade-up">
+      <p class="strengths-label">Core Strengths</p>
+      <div class="strength-list">
+        <div class="strength-item">Visual Thinking</div>
+        <div class="strength-item">Branding &amp; Identity</div>
+        <div class="strength-item">Prototyping</div>
+        <div class="strength-item">UI Systems</div>
+        <div class="strength-item">Collaboration</div>
+        <div class="strength-item">Attention to Detail</div>
+        <div class="strength-item">Fast Learner</div>
+        <div class="strength-item">Adaptable</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-num">03 &nbsp; Design Gallery</div>
+    <div class="section-title-bar">Branding, visual identity &amp; creative work</div>
+  </div>
+  <div class="gallery-body">
+    <p class="gallery-note">A selection of design projects — branding systems, visual identity work, and creative explorations. Add your portfolio images here to bring this section to life.</p>
+    <div class="gallery-grid fade-up">
+
+      <div class="gallery-item">
+        <div class="gallery-thumb g1"></div>
+        <div class="gallery-deco">Identity</div>
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <p class="gallery-cat">Branding</p>
+            <p class="gallery-caption">Visual Identity System</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-thumb g2"></div>
+        <div class="gallery-deco">Logo</div>
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <p class="gallery-cat">Graphic Design</p>
+            <p class="gallery-caption">Logo & Mark Design</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-thumb g3"></div>
+        <div class="gallery-deco">UI</div>
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <p class="gallery-cat">UI / UX</p>
+            <p class="gallery-caption">Interface Design</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-thumb g4"></div>
+        <div class="gallery-deco">Color</div>
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <p class="gallery-cat">Art Direction</p>
+            <p class="gallery-caption">Colour & Composition</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="gallery-item">
+        <div class="gallery-thumb g5"></div>
+        <div class="gallery-deco">Type</div>
+        <div class="gallery-overlay">
+          <div class="gallery-info">
+            <p class="gallery-cat">Typography</p>
+            <p class="gallery-caption">Editorial Layout</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-header">
+    <div class="section-num">04 &nbsp; Get in Touch</div>
+    <div class="section-title-bar">Open to design, creative &amp; technical roles</div>
+  </div>
+  <div class="contact-body">
+    <div class="contact-left fade-up">
+      <h2 class="contact-heading">Let's make<br>something <em>beautiful.</em></h2>
+      <p class="contact-sub">Currently available for freelance, contract, and full-time opportunities in graphic design, UI/UX, and creative roles across India.</p>
+      <div class="contact-links">
+        <a href="mailto:mahimamahaprasad@gmail.com" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-type">Email</span>
+            <span class="contact-link-val">mahimamahaprasad@gmail.com</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="tel:8917373249" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-type">Phone</span>
+            <span class="contact-link-val">+91 8917373249</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <a href="https://www.instagram.com/the_clipkid" target="_blank" rel="noopener" class="contact-link">
+          <div class="contact-link-left">
+            <span class="contact-link-type">Instagram</span>
+            <span class="contact-link-val">@the_clipkid</span>
+          </div>
+          <span class="contact-arrow">↗</span>
+        </a>
+        <div class="contact-link" style="cursor:default;">
+          <div class="contact-link-left">
+            <span class="contact-link-type">Location</span>
+            <span class="contact-link-val">Bhubaneswar, Odisha, India</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-right fade-up">
+      <div class="contact-art">
+        <div class="contact-art-ring"></div>
+        <div class="contact-art-inner">
+          <span class="contact-art-name">Mahima<br>Mahaprasad Sahoo</span>
+          <span class="contact-art-role" style="margin-top:0.5rem;">Designer &middot; Creator</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>&copy; 2025 Mahima Mahaprasad Sahoo</span>
+  <span>Designed with intention &nbsp;&middot;&nbsp; Bhubaneswar, India</span>
+</footer>
+
+<script>
+  const fades = document.querySelectorAll('.fade-up');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  fades.forEach(el => io.observe(el));
+</script>
+</body>
+</html>
